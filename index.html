@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دُنيا ❤️ بُرير</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%,#ff4d88 0%,transparent 30%),
+radial-gradient(circle at 80% 40%,#00c3ff 0%,transparent 30%),
+radial-gradient(circle at 50% 80%,#ff0080 0%,transparent 40%);
+filter:blur(80px);
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+100%{transform:scale(1.2);}
+}
+
+header{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:4rem;
+color:#ff4d88;
+text-shadow:0 0 30px #ff4d88;
+}
+
+.subtitle{
+margin-top:15px;
+font-size:1.3rem;
+color:#ddd;
+}
+
+.start{
+margin-top:30px;
+padding:15px 35px;
+background:#ff4d88;
+border:none;
+border-radius:50px;
+color:white;
+font-size:20px;
+cursor:pointer;
+text-decoration:none;
+box-shadow:0 0 20px #ff4d88;
+}
+
+section{
+padding:80px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(12px);
+border-radius:25px;
+padding:30px;
+margin-bottom:30px;
+box-shadow:0 0 25px rgba(255,77,136,.3);
+}
+
+h2{
+color:#ff77aa;
+margin-bottom:20px;
+}
+
+.counter{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:15px;
+text-align:center;
+}
+
+.box{
+background:#111;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 15px #ff4d88;
+}
+
+.number{
+font-size:2rem;
+color:#ff4d88;
+}
+
+.secret-btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+margin:10px;
+}
+
+.secret{
+display:none;
+margin-top:15px;
+line-height:2;
+}
+
+.poem p{
+margin:15px 0;
+line-height:2;
+font-size:1.1rem;
+}
+
+.memories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.memory{
+background:#111;
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:.3s;
+}
+
+.memory:hover{
+transform:translateY(-10px);
+}
+
+.final{
+text-align:center;
+font-size:1.5rem;
+line-height:2;
+}
+
+.hidden{
+text-align:center;
+margin-top:50px;
+font-size:12px;
+opacity:.2;
+cursor:pointer;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+animation:float 8s linear forwards;
+}
+
+@keyframes float{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="hearts" id="hearts"></div>
+
+<header>
+<h1>دُنيا ❤️ بُرير</h1>
+<p class="subtitle">
+هذه ليست صفحة ويب... بل قطعة من قلبي.
+</p>
+<a href="#love" class="start">ابدئي الرحلة ✨</a>
+</header>
+
+<section id="love">
+
+<div class="card">
+<h2>⏳ عداد الحب</h2>
+
+<div class="counter">
+<div class="box">
+<div id="days" class="number">0</div>
+يوم
+</div>
+
+<div class="box">
+<div id="hours" class="number">0</div>
+ساعة
+</div>
+
+<div class="box">
+<div id="minutes" class="number">0</div>
+دقيقة
+</div>
+
+<div class="box">
+<div id="seconds" class="number">0</div>
+ثانية
+</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>💌 الرسائل السرية</h2>
+
+<button class="secret-btn" onclick="showMsg('m1')">❤️ الأولى</button>
+<button class="secret-btn" onclick="showMsg('m2')">❤️ الثانية</button>
+<button class="secret-btn" onclick="showMsg('m3')">❤️ الثالثة</button>
+
+<div id="m1" class="secret">
+أنتِ أجمل صدفة حدثت في حياتي.
+</div>
+
+<div id="m2" class="secret">
+كل يوم يمر يجعلني أحبك أكثر.
+</div>
+
+<div id="m3" class="secret">
+دُنيا... أنتِ القصة كلها. ❤️
+</div>
+</div>
+
+<div class="card">
+<h2>📜 قصيدة لكِ</h2>
+
+<div class="poem">
+<p>يا من سكنتِ القلبَ حتى ما لهُ<br>إلا هواكِ إذا تنفّسَ موطِنا</p>
+
+<p>أمضي وتسبقني إليكِ مشاعري<br>فأراكِ في دربي وفي العمرِ الهَنا</p>
+
+<p>إن غبتِ عن عيني فذكركِ حاضرٌ<br>كالنورِ يملأُ في الفؤادِ أماكنا</p>
+
+<p>ما الحبُّ إلا أن تكوني موطني<br>وأكونَ في عينيكِ أجملَ من سكنْ</p>
+</div>
+</div>
+
+<div class="card">
+<h2>🌹 ذكرياتنا</h2>
+
+<div class="memories">
+<div class="memory">❤️ بداية الحكاية</div>
+<div class="memory">🌙 أجمل حديث</div>
+<div class="memory">🌹 أجمل ابتسامة</div>
+<div class="memory">💍 حلم المستقبل</div>
+</div>
+</div>
+
+<div class="card final">
+إلى دُنيا...
+<br><br>
+ربما لا أملك قصراً أهديه لكِ،
+<br>
+لكنني أملك قلباً اختاركِ وطناً.
+<br><br>
+بُرير ❤️
+</div>
+
+<div class="hidden" onclick="alert('إذا وصلتي لهنا... فأنتِ استكشفتي كل زاوية من عالمي ❤️')">
+لا تضغطي هنا
+</div>
+
+</section>
+
+<script>
+
+const startDate = new Date("2026-03-09T00:00:00");
+
+function updateCounter(){
+
+const now = new Date();
+
+const diff = now - startDate;
+
+document.getElementById("days").innerText =
+Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("hours").innerText =
+Math.floor(diff/(1000*60*60))%24;
+
+document.getElementById("minutes").innerText =
+Math.floor(diff/(1000*60))%60;
+
+document.getElementById("seconds").innerText =
+Math.floor(diff/1000)%60;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+function showMsg(id){
+document.getElementById(id).style.display="block";
+}
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},400);
+
+setTimeout(()=>{
+alert("دُنيا... هناك شيء أريد قوله لكِ ❤️");
+},20000);
+
+</script>
+
+</body>
+</html>
